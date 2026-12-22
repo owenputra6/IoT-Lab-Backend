@@ -1,0 +1,292 @@
+{
+  "DHT11": {
+    "dataset": {
+      "source_sha256": "d167412717081d80e3cbc082ab46b19c223d60597971cd16eb603637d3dd527b",
+      "raw_rows": 20562,
+      "invalid_header_rows": 2,
+      "valid_rows": 20560,
+      "original_exact_duplicate_rows_retained": 1158,
+      "source_date_range": [
+        "2015-02-02 14:19:00",
+        "2015-02-18 09:19:00"
+      ],
+      "label_counts": {
+        "0": 15810,
+        "1": 4750
+      },
+      "sensor_preparation": "Proxy DHT11: round temperature and RH to 0 decimals, recompute humidity ratio. The dataset's original sensor is not identified."
+    },
+    "split": {
+      "train": {
+        "samples": 11360,
+        "days": [
+          "2015-02-02",
+          "2015-02-03",
+          "2015-02-04",
+          "2015-02-05",
+          "2015-02-06",
+          "2015-02-07",
+          "2015-02-08",
+          "2015-02-09",
+          "2015-02-10",
+          "2015-02-11"
+        ]
+      },
+      "validation": {
+        "samples": 2880,
+        "days": [
+          "2015-02-12",
+          "2015-02-13"
+        ]
+      },
+      "test": {
+        "samples": 6320,
+        "days": [
+          "2015-02-14",
+          "2015-02-15",
+          "2015-02-16",
+          "2015-02-17",
+          "2015-02-18"
+        ]
+      }
+    },
+    "occupancy": {
+      "input_features": [
+        "Temperature",
+        "Humidity",
+        "HumidityRatio"
+      ],
+      "selected_by": "validation F1 at threshold 0.5",
+      "validation_candidates": {
+        "logistic": {
+          "n": 2880,
+          "positive_rate": 0.2562,
+          "f1": 0.6876,
+          "precision": 0.5388,
+          "recall": 0.9499,
+          "balanced_accuracy": 0.8349,
+          "roc_auc": 0.837
+        },
+        "random_forest": {
+          "n": 2880,
+          "positive_rate": 0.2562,
+          "f1": 0.6828,
+          "precision": 0.5364,
+          "recall": 0.939,
+          "balanced_accuracy": 0.8297,
+          "roc_auc": 0.8316
+        },
+        "hist_gradient_boosting": {
+          "n": 2880,
+          "positive_rate": 0.2562,
+          "f1": 0.6528,
+          "precision": 0.5004,
+          "recall": 0.939,
+          "balanced_accuracy": 0.808,
+          "roc_auc": 0.8002
+        }
+      },
+      "selected": "logistic",
+      "test": {
+        "n": 6320,
+        "positive_rate": 0.1736,
+        "f1": 0.5734,
+        "precision": 0.4616,
+        "recall": 0.7566,
+        "balanced_accuracy": 0.7856,
+        "roc_auc": 0.8875
+      }
+    },
+    "recommender": {
+      "input_features": [
+        "temperature",
+        "humidity",
+        "humidity_ratio",
+        "occupancy_prediction",
+        "recent_occupancy_rate",
+        "temperature_delta",
+        "target_hour_sin",
+        "target_hour_cos",
+        "target_weekday_sin",
+        "target_weekday_cos",
+        "horizon_hours"
+      ],
+      "method": "Logistic regression predicts whether a candidate future hour has any occupancy; rank the next 24 hours by probability.",
+      "candidate_definition": "hourly bin with >=20 observed source samples; targets and anchors are restricted to the same chronological partition",
+      "counts": {
+        "train": {
+          "candidate_hours": 3916,
+          "unique_anchors": 187
+        },
+        "validation": {
+          "candidate_hours": 852,
+          "unique_anchors": 47
+        },
+        "test": {
+          "candidate_hours": 2244,
+          "unique_anchors": 105
+        }
+      },
+      "test": {
+        "n": 2244,
+        "positive_rate": 0.246,
+        "f1": 0.7333,
+        "precision": 0.6481,
+        "recall": 0.8442,
+        "balanced_accuracy": 0.8473,
+        "roc_auc": 0.9416
+      }
+    },
+    "limits": [
+      "Dataset is from February 2015, with a strong weekday/work-hour pattern; outside-building performance is unknown.",
+      "Test scores are historical proxy scores after DHT11 resolution quantization, not a validation of live sensor/domain shift.",
+      "The recommender test uses many correlated future-hour candidates from only a handful of independent days.",
+      "A new building needs local labelled calibration before treating predictions as a security guarantee."
+    ]
+  },
+  "DHT22": {
+    "dataset": {
+      "source_sha256": "d167412717081d80e3cbc082ab46b19c223d60597971cd16eb603637d3dd527b",
+      "raw_rows": 20562,
+      "invalid_header_rows": 2,
+      "valid_rows": 20560,
+      "original_exact_duplicate_rows_retained": 1158,
+      "source_date_range": [
+        "2015-02-02 14:19:00",
+        "2015-02-18 09:19:00"
+      ],
+      "label_counts": {
+        "0": 15810,
+        "1": 4750
+      },
+      "sensor_preparation": "Proxy DHT22: round temperature and RH to 1 decimals, recompute humidity ratio. The dataset's original sensor is not identified."
+    },
+    "split": {
+      "train": {
+        "samples": 11360,
+        "days": [
+          "2015-02-02",
+          "2015-02-03",
+          "2015-02-04",
+          "2015-02-05",
+          "2015-02-06",
+          "2015-02-07",
+          "2015-02-08",
+          "2015-02-09",
+          "2015-02-10",
+          "2015-02-11"
+        ]
+      },
+      "validation": {
+        "samples": 2880,
+        "days": [
+          "2015-02-12",
+          "2015-02-13"
+        ]
+      },
+      "test": {
+        "samples": 6320,
+        "days": [
+          "2015-02-14",
+          "2015-02-15",
+          "2015-02-16",
+          "2015-02-17",
+          "2015-02-18"
+        ]
+      }
+    },
+    "occupancy": {
+      "input_features": [
+        "Temperature",
+        "Humidity",
+        "HumidityRatio"
+      ],
+      "selected_by": "validation F1 at threshold 0.5",
+      "validation_candidates": {
+        "logistic": {
+          "n": 2880,
+          "positive_rate": 0.2562,
+          "f1": 0.6689,
+          "precision": 0.513,
+          "recall": 0.9607,
+          "balanced_accuracy": 0.8233,
+          "roc_auc": 0.8475
+        },
+        "random_forest": {
+          "n": 2880,
+          "positive_rate": 0.2562,
+          "f1": 0.6753,
+          "precision": 0.5339,
+          "recall": 0.9187,
+          "balanced_accuracy": 0.8212,
+          "roc_auc": 0.8741
+        },
+        "hist_gradient_boosting": {
+          "n": 2880,
+          "positive_rate": 0.2562,
+          "f1": 0.6395,
+          "precision": 0.5088,
+          "recall": 0.8604,
+          "balanced_accuracy": 0.7871,
+          "roc_auc": 0.826
+        }
+      },
+      "selected": "random_forest",
+      "test": {
+        "n": 6320,
+        "positive_rate": 0.1736,
+        "f1": 0.5116,
+        "precision": 0.4826,
+        "recall": 0.5442,
+        "balanced_accuracy": 0.7108,
+        "roc_auc": 0.805
+      }
+    },
+    "recommender": {
+      "input_features": [
+        "temperature",
+        "humidity",
+        "humidity_ratio",
+        "occupancy_prediction",
+        "recent_occupancy_rate",
+        "temperature_delta",
+        "target_hour_sin",
+        "target_hour_cos",
+        "target_weekday_sin",
+        "target_weekday_cos",
+        "horizon_hours"
+      ],
+      "method": "Logistic regression predicts whether a candidate future hour has any occupancy; rank the next 24 hours by probability.",
+      "candidate_definition": "hourly bin with >=20 observed source samples; targets and anchors are restricted to the same chronological partition",
+      "counts": {
+        "train": {
+          "candidate_hours": 3916,
+          "unique_anchors": 187
+        },
+        "validation": {
+          "candidate_hours": 852,
+          "unique_anchors": 47
+        },
+        "test": {
+          "candidate_hours": 2244,
+          "unique_anchors": 105
+        }
+      },
+      "test": {
+        "n": 2244,
+        "positive_rate": 0.246,
+        "f1": 0.7406,
+        "precision": 0.6619,
+        "recall": 0.8406,
+        "balanced_accuracy": 0.8503,
+        "roc_auc": 0.942
+      }
+    },
+    "limits": [
+      "Dataset is from February 2015, with a strong weekday/work-hour pattern; outside-building performance is unknown.",
+      "Test scores are historical proxy scores after DHT22 resolution quantization, not a validation of live sensor/domain shift.",
+      "The recommender test uses many correlated future-hour candidates from only a handful of independent days.",
+      "A new building needs local labelled calibration before treating predictions as a security guarantee."
+    ]
+  }
+}
